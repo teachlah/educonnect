@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0B1E3D;--teal:#1BCCB3;--teal-d:#12A090;--peach:#FF8A65;
+  --peach-l:#FFF0EA;--lav:#EEF0FF;--gold:#FFD166;--amber:#F5A623;
+  --text:#0B1E3D;--muted:#637A94;--bg:#F7F9FC;--white:#fff;
+  --border:#E2E8F0;--r:14px;--danger:#E53E3E;--success:#1AA37A;--warn:#E8A730;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+.screen{display:none;min-height:100vh;flex-direction:column;animation:fi .3s ease}
+.screen.active{display:flex}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 20px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;flex-shrink:0}
+.logo{font-family:'Fraunces',serif;font-size:19px;color:var(--navy);font-weight:600}
+.logo span{color:var(--teal)}
+.logo sub{font-size:11px;background:var(--peach);color:#fff;padding:2px 7px;border-radius:5px;margin-left:6px;font-family:'DM Sans',sans-serif;font-weight:500;vertical-align:middle}
+
+.btn{padding:9px 20px;border-radius:9px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;transition:all .18s}
+.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:#1a3260}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:var(--teal-d)}
+.btn-outline{background:transparent;border:1.5px solid var(--navy);color:var(--navy)}.btn-outline:hover{background:var(--lav)}
+.btn-ghost{background:transparent;border:none;color:var(--muted);font-size:13px}.btn-ghost:hover{color:var(--navy)}
+.btn-danger{background:#FFF5F5;color:var(--danger);border:1px solid #FFCFCF}
+.btn-warn{background:#FFFBF0;color:#8B5C00;border:1px solid #FFE4A0}
+.btn-sm{padding:6px 14px;font-size:12px}
+.btn-xs{padding:4px 10px;font-size:11px;border-radius:7px}
+
+.content{padding:22px 22px;max-width:920px;margin:0 auto;width:100%}
+.section-title{font-family:'Fraunces',serif;font-size:21px;margin-bottom:16px;color:var(--navy)}
+
+/* SIDEBAR LAYOUT */
+.sidebar-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 58px);gap:0}
+.sidebar{background:var(--white);border-right:1px solid var(--border);padding:20px 0}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;font-size:14px;color:var(--muted);transition:.18s;border-left:3px solid transparent}
+.sidebar-item:hover{background:var(--bg);color:var(--navy)}
+.sidebar-item.active{background:var(--lav);color:var(--navy);border-left-color:var(--teal);font-weight:500}
+.sidebar-icon{font-size:16px;width:20px;text-align:center}
+.sidebar-badge{margin-left:auto;background:var(--peach);color:#fff;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600}
+.sidebar-section{padding:8px 20px 4px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:10px}
+
+/* STAT CARDS */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:22px}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.stat-icon{font-size:18px}
+.stat-change{font-size:11px;padding:3px 8px;border-radius:6px;font-weight:500}
+.stat-up{background:#E8FBF5;color:#0A7C5C}
+.stat-down{background:#FFF5F5;color:var(--danger)}
+.stat-num{font-family:'Fraunces',serif;font-size:26px;color:var(--navy);font-weight:600;line-height:1}
+.stat-label{font-size:12px;color:var(--muted);margin-top:3px}
+
+/* TABLES */
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{text-align:left;padding:10px 14px;color:var(--muted);font-weight:500;border-bottom:1px solid var(--border);background:var(--bg)}
+.data-table td{padding:12px 14px;border-bottom:1px solid var(--border)}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:#FAFBFC}
+.table-wrap{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:18px}
+
+/* BADGES */
+.badge{display:inline-block;font-size:11px;padding:3px 9px;border-radius:6px;font-weight:500}
+.b-green{background:#E8FBF5;color:#0A7C5C}
+.b-blue{background:var(--lav);color:#3A47B0}
+.b-orange{background:var(--peach-l);color:#8B3800}
+.b-red{background:#FFF5F5;color:var(--danger)}
+.b-grey{background:var(--bg);color:var(--muted)}
+.b-gold{background:#FFFBF0;color:#8B5C00}
+.b-navy{background:var(--navy);color:#fff}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+.card-sm{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:15px 16px}
+
+/* AVATAR */
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;flex-shrink:0}
+.av-teal{background:#1BCCB3}.av-peach{background:#FF8A65}.av-navy{background:#2B4C8C}.av-gold{background:#E8A730}.av-coral{background:#E05C3A}.av-purple{background:#7F77DD}
+
+/* TABS */
+.tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:18px;gap:0}
+.tab{padding:9px 18px;cursor:pointer;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:.18s}
+.tab.active{color:var(--navy);border-bottom-color:var(--teal);font-weight:500}
+
+/* TOGGLE */
+.toggle-wrap{display:flex;align-items:center;gap:8px;cursor:pointer}
+.toggle{width:38px;height:20px;border-radius:10px;background:var(--border);position:relative;transition:.2s;cursor:pointer}
+.toggle.on{background:var(--teal)}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on::after{left:21px}
+
+/* CHART BARS */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:100px;margin-bottom:6px}
+.bar{flex:1;border-radius:6px 6px 0 0;min-width:18px;transition:.3s}
+.bar-label{font-size:10px;color:var(--muted);text-align:center;margin-top:4px}
+.bar-row{display:flex;gap:6px}
+
+/* PROGRESS */
+.prog-bar{height:7px;background:var(--border);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;transition:width .4s}
+
+/* SCHEDULE GRID */
+.sched-grid{display:grid;grid-template-columns:60px repeat(5,1fr);gap:4px;font-size:11px}
+.sched-time{color:var(--muted);padding:6px 4px;text-align:right}
+.sched-cell{border-radius:6px;padding:5px 6px;min-height:28px;font-size:11px;font-weight:500;cursor:pointer;transition:.18s}
+.sched-empty{background:transparent}
+.sched-avail{background:#E8FBF5;color:#0A7C5C}.sched-booked{background:var(--lav);color:#3A47B0}.sched-block{background:var(--bg);color:var(--muted)}
+.sched-header{font-weight:500;text-align:center;padding:4px;color:var(--muted)}
+
+/* EARNINGS CHART */
+.earn-bar-wrap{display:flex;align-items:flex-end;gap:4px;height:80px}
+.earn-bar{flex:1;border-radius:4px 4px 0 0;background:var(--teal);opacity:.7;transition:.3s}
+.earn-bar.this{opacity:1;background:var(--navy)}
+
+/* NOTIFICATION DOT */
+.notif-dot{width:7px;height:7px;background:var(--peach);border-radius:50%;display:inline-block;margin-left:4px;vertical-align:middle}
+
+/* MODAL */
+.modal-wrap{position:relative}
+.modal-faux{background:rgba(11,30,61,.35);display:flex;align-items:center;justify-content:center;padding:20px;min-height:300px;border-radius:12px;margin-top:12px}
+.modal{background:var(--white);border-radius:var(--r);padding:24px;max-width:400px;width:100%}
+.modal h3{font-family:'Fraunces',serif;font-size:18px;margin-bottom:6px}
+.modal p{color:var(--muted);font-size:13px;margin-bottom:16px;line-height:1.5}
+
+/* BOTTOM NAV */
+.bnav{background:var(--white);border-top:1px solid var(--border);padding:8px 0 4px;display:flex;justify-content:space-around;flex-shrink:0}
+.bnav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:3px 10px;border-radius:7px;font-size:10px;color:var(--muted)}
+.bnav-item.active{color:var(--teal)}
+.bnav-icon{font-size:19px}
+
+/* REVIEW STARS */
+.star-input{display:flex;gap:4px;font-size:22px;cursor:pointer}
+.star-input span{color:var(--border);transition:.15s}
+.star-input span.lit{color:var(--gold)}
+
+/* FORM */
+.form-row{margin-bottom:14px}
+.form-row label{display:block;font-size:12px;font-weight:500;color:var(--navy);margin-bottom:5px}
+.form-row input,.form-row select,.form-row textarea{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;transition:.18s}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(27,204,179,.1)}
+
+/* PILL TAG */
+.tag{background:var(--lav);color:#4A5AAB;font-size:11px;padding:3px 10px;border-radius:6px;display:inline-block}
+
+/* ALERT */
+.alert{border-radius:9px;padding:10px 14px;font-size:13px;margin-bottom:12px;line-height:1.5;display:flex;align-items:flex-start;gap:8px}
+.alert-warn{background:#FFFBF0;border:1px solid #FFE4A0;color:#8B5C00}
+.alert-info{background:var(--lav);border:1px solid #C5CBF5;color:#3A47B0}
+.alert-success{background:#E8FBF5;border:1px solid #9FE1CB;color:#0A7C5C}
+.alert-danger{background:#FFF5F5;border:1px solid #FFCFCF;color:var(--danger)}
+
+/* CHAT BUBBLE */
+.msg{max-width:75%;padding:9px 13px;border-radius:13px;font-size:13px;line-height:1.5;margin-bottom:6px}
+.msg-in{background:var(--lav);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+.msg-out{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+
+/* SWITCH */
+.nav-switcher{display:flex;gap:8px;padding:4px;background:var(--bg);border-radius:10px;margin-bottom:20px}
+.ns-btn{flex:1;padding:8px;border:none;border-radius:7px;cursor:pointer;font-size:12px;font-weight:500;background:transparent;color:var(--muted);transition:.18s}
+.ns-btn.active{background:var(--white);color:var(--navy);box-shadow:0 1px 6px rgba(0,0,0,.08)}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .sidebar-layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .stat-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ PORTAL SWITCHER LANDING ═══════ -->
+<div class="screen active" id="s-hub">
+  <nav>
+    <div class="logo">Edu<span>Connect</span></div>
+    <div style="display:flex;gap:8px">
+      <div style="font-size:12px;background:#E8FBF5;color:#0A7C5C;padding:4px 12px;border-radius:8px;font-weight:500">🛡 Safe Platform</div>
+    </div>
+  </nav>
+  <div class="content" style="padding-top:32px">
+    <div style="text-align:center;margin-bottom:28px">
+      <div style="font-family:'Fraunces',serif;font-size:26px;color:var(--navy);margin-bottom:6px">Choose your portal</div>
+      <div style="color:var(--muted);font-size:14px">Tap to explore each dashboard view</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:780px;margin:0 auto">
+      <div class="card" style="cursor:pointer;text-align:center;padding:28px 20px;transition:.2s;border:2px solid transparent" onclick="show('s-tutor')" onmouseenter="this.style.borderColor='#1BCCB3'" onmouseleave="this.style.borderColor='transparent'">
+        <div style="font-size:36px;margin-bottom:12px">📚</div>
+        <div style="font-family:'Fraunces',serif;font-size:17px;margin-bottom:6px;color:var(--navy)">Tutor Portal</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.5">Manage sessions, availability, earnings & student progress</div>
+        <button class="btn btn-teal btn-sm" style="margin-top:14px;width:100%">Open →</button>
+      </div>
+      <div class="card" style="cursor:pointer;text-align:center;padding:28px 20px;transition:.2s;border:2px solid transparent" onclick="show('s-parent')" onmouseenter="this.style.borderColor='#FF8A65'" onmouseleave="this.style.borderColor='transparent'">
+        <div style="font-size:36px;margin-bottom:12px">👪</div>
+        <div style="font-family:'Fraunces',serif;font-size:17px;margin-bottom:6px;color:var(--navy)">Parent Dashboard</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.5">Monitor your child's sessions, spending limits & safety reports</div>
+        <button class="btn btn-outline btn-sm" style="margin-top:14px;width:100%">Open →</button>
+      </div>
+      <div class="card" style="cursor:pointer;text-align:center;padding:28px 20px;transition:.2s;border:2px solid transparent" onclick="show('s-admin')" onmouseenter="this.style.borderColor='#0B1E3D'" onmouseleave="this.style.borderColor='transparent'">
+        <div style="font-size:36px;margin-bottom:12px">🛡</div>
+        <div style="font-family:'Fraunces',serif;font-size:17px;margin-bottom:6px;color:var(--navy)">Admin Panel</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.5">Platform oversight, tutor approvals, disputes & analytics</div>
+        <button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%">Open →</button>
+      </div>
+      <div class="card" style="cursor:pointer;text-align:center;padding:28px 20px;transition:.2s;border:2px solid transparent" onclick="show('s-progress')" onmouseenter="this.style.borderColor='#FFD166'" onmouseleave="this.style.borderColor='transparent'">
+        <div style="font-size:36px;margin-bottom:12px">📈</div>
+        <div style="font-family:'Fraunces',serif;font-size:17px;margin-bottom:6px;color:var(--navy)">Progress Tracker</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.5">AI-powered learning analytics, goals & performance insights</div>
+        <button class="btn btn-outline btn-sm" style="margin-top:14px;width:100%;border-color:var(--amber);color:var(--amber)">Open →</button>
+      </div>
+      <div class="card" style="cursor:pointer;text-align:center;padding:28px 20px;transition:.2s;border:2px solid transparent" onclick="show('s-review')" onmouseenter="this.style.borderColor='#FFD166'" onmouseleave="this.style.borderColor='transparent'">
+        <div style="font-size:36px;margin-bottom:12px">⭐</div>
+        <div style="font-family:'Fraunces',serif;font-size:17px;margin-bottom:6px;color:var(--navy)">Reviews & Ratings</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.5">Post-session feedback, star ratings & tutor improvement</div>
+        <button class="btn btn-outline btn-sm" style="margin-top:14px;width:100%">Open →</button>
+      </div>
+      <div class="card" style="cursor:pointer;text-align:center;padding:28px 20px;transition:.2s;border:2px solid transparent" onclick="show('s-wallet')" onmouseenter="this.style.borderColor='#1BCCB3'" onmouseleave="this.style.borderColor='transparent'">
+        <div style="font-size:36px;margin-bottom:12px">💳</div>
+        <div style="font-family:'Fraunces',serif;font-size:17px;margin-bottom:6px;color:var(--navy)">Wallet & Billing</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.5">Credits, invoices, refunds & payment method management</div>
+        <button class="btn btn-outline btn-sm" style="margin-top:14px;width:100%">Open →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ TUTOR PORTAL ═══════ -->
+<div class="screen" id="s-tutor">
+  <nav>
+    <div class="logo">Edu<span>Connect</span> <sub>Tutor</sub></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="av av-teal" style="width:32px;height:32px;font-size:13px">AH</div>
+      <button class="btn btn-ghost btn-sm" onclick="show('s-hub')">← Portals</button>
+    </div>
+  </nav>
+  <div class="sidebar-layout">
+    <div class="sidebar">
+      <div class="sidebar-section">Overview</div>
+      <div class="sidebar-item active" onclick="tTab('t-overview',this)"><div class="sidebar-icon">🏠</div>Dashboard</div>
+      <div class="sidebar-item" onclick="tTab('t-schedule',this)"><div class="sidebar-icon">📅</div>My Schedule</div>
+      <div class="sidebar-item" onclick="tTab('t-students',this)"><div class="sidebar-icon">🎓</div>My Students</div>
+      <div class="sidebar-section">Manage</div>
+      <div class="sidebar-item" onclick="tTab('t-availability',this)"><div class="sidebar-icon">🕐</div>Availability</div>
+      <div class="sidebar-item" onclick="tTab('t-resources',this)"><div class="sidebar-icon">📁</div>Resources</div>
+      <div class="sidebar-item" onclick="tTab('t-earnings',this)"><div class="sidebar-icon">💰</div>Earnings</div>
+      <div class="sidebar-section">Profile</div>
+      <div class="sidebar-item" onclick="tTab('t-profile-edit',this)"><div class="sidebar-icon">✏️</div>Edit Profile</div>
+      <div class="sidebar-item" onclick="tTab('t-reviews',this)"><div class="sidebar-icon">⭐</div>Reviews <span class="sidebar-badge">3</span></div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:22px">
+
+      <!-- OVERVIEW TAB -->
+      <div id="t-overview">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+          <div>
+            <div style="font-family:'Fraunces',serif;font-size:20px;color:var(--navy)">Good afternoon, Amirah 👋</div>
+            <div style="font-size:13px;color:var(--muted)">You have 2 sessions today</div>
+          </div>
+          <button class="btn btn-teal btn-sm">+ Add availability</button>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-top"><div class="stat-icon">📅</div><div class="stat-change stat-up">+3 this wk</div></div>
+            <div class="stat-num">28</div><div class="stat-label">Sessions this month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><div class="stat-icon">💰</div><div class="stat-change stat-up">+12%</div></div>
+            <div class="stat-num">RM 1,820</div><div class="stat-label">Earnings this month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><div class="stat-icon">⭐</div><div class="stat-change stat-up">New review</div></div>
+            <div class="stat-num">4.9</div><div class="stat-label">Average rating</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><div class="stat-icon">🎓</div><div></div></div>
+            <div class="stat-num">19</div><div class="stat-label">Active students</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex-wrap:wrap">
+          <div class="card">
+            <div style="font-size:14px;font-weight:500;margin-bottom:14px">Today's sessions</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--lav);border-radius:9px">
+                <div class="av av-gold" style="width:34px;height:34px;font-size:12px">AF</div>
+                <div style="flex:1">
+                  <div style="font-size:13px;font-weight:500">Ahmad Faris</div>
+                  <div style="font-size:11px;color:var(--muted)">Add Maths · 2:00 PM</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;font-size:11px;background:var(--white);padding:3px 8px;border-radius:6px;color:#3A47B0">● Live</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg);border-radius:9px">
+                <div class="av av-coral" style="width:34px;height:34px;font-size:12px">PK</div>
+                <div style="flex:1">
+                  <div style="font-size:13px;font-weight:500">Priya Krishnan</div>
+                  <div style="font-size:11px;color:var(--muted)">Calculus · 5:30 PM</div>
+                </div>
+                <div style="font-size:11px;color:var(--muted)">Upcoming</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="font-size:14px;font-weight:500;margin-bottom:12px">Weekly earnings</div>
+            <div class="earn-bar-wrap">
+              <div class="earn-bar" style="height:40%"></div>
+              <div class="earn-bar" style="height:65%"></div>
+              <div class="earn-bar" style="height:50%"></div>
+              <div class="earn-bar" style="height:80%"></div>
+              <div class="earn-bar" style="height:55%"></div>
+              <div class="earn-bar this" style="height:70%"></div>
+              <div class="earn-bar" style="height:20%;opacity:.3"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span style="color:var(--navy);font-weight:500">Sat</span><span>Sun</span>
+            </div>
+            <div style="margin-top:10px;font-size:13px;color:var(--muted)">This week: <span style="color:var(--navy);font-weight:500">RM 455</span></div>
+          </div>
+        </div>
+        <div class="alert alert-info" style="margin-top:16px">
+          <span style="font-size:16px">💡</span>
+          <div>Tip: Students who book more than 4 sessions have a 94% pass rate improvement. Your profile views are up 28% this week!</div>
+        </div>
+      </div>
+
+      <!-- SCHEDULE TAB -->
+      <div id="t-schedule" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+          <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy)">My schedule — Week of Apr 26</div>
+          <div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm">‹ Prev</button><button class="btn btn-ghost btn-sm">Next ›</button></div>
+        </div>
+        <div class="card" style="overflow-x:auto">
+          <div class="sched-grid" style="min-width:420px">
+            <div></div>
+            <div class="sched-header">Mon</div><div class="sched-header">Tue</div><div class="sched-header">Wed</div><div class="sched-header">Thu</div><div class="sched-header">Fri</div>
+            <div class="sched-time">10am</div><div class="sched-avail sched-cell">Available</div><div class="sched-booked sched-cell">Ahmad</div><div class="sched-avail sched-cell">Available</div><div class="sched-block sched-cell">Blocked</div><div class="sched-booked sched-cell">Priya</div>
+            <div class="sched-time">12pm</div><div class="sched-empty"></div><div class="sched-empty"></div><div class="sched-booked sched-cell">Reza</div><div class="sched-avail sched-cell">Available</div><div class="sched-empty"></div>
+            <div class="sched-time">2pm</div><div class="sched-booked sched-cell">Sara</div><div class="sched-avail sched-cell">Available</div><div class="sched-empty"></div><div class="sched-booked sched-cell">Lena</div><div class="sched-avail sched-cell">Available</div>
+            <div class="sched-time">4pm</div><div class="sched-avail sched-cell">Available</div><div class="sched-block sched-cell">Blocked</div><div class="sched-avail sched-cell">Available</div><div class="sched-avail sched-cell">Available</div><div class="sched-booked sched-cell">Faiz</div>
+            <div class="sched-time">6pm</div><div class="sched-empty"></div><div class="sched-avail sched-cell">Available</div><div class="sched-booked sched-cell">Ahmad</div><div class="sched-empty"></div><div class="sched-avail sched-cell">Available</div>
+            <div class="sched-time">8pm</div><div class="sched-block sched-cell">Blocked</div><div class="sched-empty"></div><div class="sched-avail sched-cell">Available</div><div class="sched-booked sched-cell">Nadia</div><div class="sched-empty"></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;font-size:12px">
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:#E8FBF5"></div>Available</div>
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:var(--lav)"></div>Booked</div>
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:var(--bg)"></div>Blocked</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AVAILABILITY TAB -->
+      <div id="t-availability" style="display:none">
+        <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy);margin-bottom:16px">Set your availability</div>
+        <div class="card" style="margin-bottom:16px">
+          <div style="font-size:14px;font-weight:500;margin-bottom:14px">Regular weekly hours</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div id="av-rows"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div style="font-size:14px;font-weight:500;margin-bottom:12px">Session preferences</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-row"><label>Min session duration</label><select><option>30 min</option><option selected>1 hour</option><option>1.5 hrs</option><option>2 hrs</option></select></div>
+            <div class="form-row"><label>Max sessions/day</label><select><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+            <div class="form-row"><label>Buffer between sessions</label><select><option>None</option><option selected>15 min</option><option>30 min</option></select></div>
+            <div class="form-row"><label>Advance booking limit</label><select><option>1 week</option><option selected>2 weeks</option><option>1 month</option></select></div>
+          </div>
+          <div style="display:flex;gap:16px;margin-top:8px;flex-wrap:wrap">
+            <div class="toggle-wrap"><div class="toggle on" id="tgl-live" onclick="this.classList.toggle('on')"></div><span style="font-size:13px">Accept live sessions</span></div>
+            <div class="toggle-wrap"><div class="toggle on" id="tgl-rec" onclick="this.classList.toggle('on')"></div><span style="font-size:13px">Offer recorded lessons</span></div>
+            <div class="toggle-wrap"><div class="toggle" id="tgl-trial" onclick="this.classList.toggle('on')"></div><span style="font-size:13px">Free trial session</span></div>
+          </div>
+        </div>
+        <button class="btn btn-teal">Save availability</button>
+      </div>
+
+      <!-- EARNINGS TAB -->
+      <div id="t-earnings" style="display:none">
+        <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy);margin-bottom:16px">Earnings & payouts</div>
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">💰</div><div class="stat-change stat-up">+12%</div></div><div class="stat-num">RM 1,820</div><div class="stat-label">This month</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">📊</div><div></div></div><div class="stat-num">RM 14,360</div><div class="stat-label">Total earned</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">⏳</div><div></div></div><div class="stat-num">RM 325</div><div class="stat-label">Pending payout</div></div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div style="font-size:14px;font-weight:500">Monthly earnings</div>
+            <select style="border:1px solid var(--border);border-radius:7px;padding:5px 10px;font-size:12px">
+              <option>Last 6 months</option><option>Last year</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:8px;height:90px">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="flex:1;width:100%;border-radius:5px 5px 0 0;background:var(--border);display:flex;align-items:flex-end"><div style="width:100%;border-radius:5px 5px 0 0;background:#1BCCB3;height:55%"></div></div>
+              <div style="font-size:10px;color:var(--muted)">Nov</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="flex:1;width:100%;border-radius:5px 5px 0 0;background:var(--border);display:flex;align-items:flex-end"><div style="width:100%;border-radius:5px 5px 0 0;background:#1BCCB3;height:70%"></div></div>
+              <div style="font-size:10px;color:var(--muted)">Dec</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="flex:1;width:100%;border-radius:5px 5px 0 0;background:var(--border);display:flex;align-items:flex-end"><div style="width:100%;border-radius:5px 5px 0 0;background:#1BCCB3;height:60%"></div></div>
+              <div style="font-size:10px;color:var(--muted)">Jan</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="flex:1;width:100%;border-radius:5px 5px 0 0;background:var(--border);display:flex;align-items:flex-end"><div style="width:100%;border-radius:5px 5px 0 0;background:#1BCCB3;height:80%"></div></div>
+              <div style="font-size:10px;color:var(--muted)">Feb</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="flex:1;width:100%;border-radius:5px 5px 0 0;background:var(--border);display:flex;align-items:flex-end"><div style="width:100%;border-radius:5px 5px 0 0;background:#1BCCB3;height:72%"></div></div>
+              <div style="font-size:10px;color:var(--muted)">Mar</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="flex:1;width:100%;border-radius:5px 5px 0 0;background:var(--border);display:flex;align-items:flex-end"><div style="width:100%;border-radius:5px 5px 0 0;background:var(--navy);height:90%"></div></div>
+              <div style="font-size:10px;color:var(--navy);font-weight:500">Apr</div>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Date</th><th>Student</th><th>Subject</th><th>Duration</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Apr 26</td><td>Sara Abdullah</td><td>Add Maths</td><td>1 hr</td><td>RM 65</td><td><span class="badge b-gold">Pending</span></td></tr>
+              <tr><td>Apr 24</td><td>Ahmad Faris</td><td>Calculus</td><td>1.5 hr</td><td>RM 97.50</td><td><span class="badge b-green">Paid</span></td></tr>
+              <tr><td>Apr 22</td><td>Priya K.</td><td>Add Maths</td><td>1 hr</td><td>RM 65</td><td><span class="badge b-green">Paid</span></td></tr>
+              <tr><td>Apr 19</td><td>Nadia Aziz</td><td>Statistics</td><td>1 hr</td><td>RM 65</td><td><span class="badge b-green">Paid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div style="font-size:14px;font-weight:500;margin-bottom:12px">Payout settings</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-row"><label>Bank / eWallet</label><select><option>Maybank</option><option>CIMB</option><option>Touch n Go</option></select></div>
+            <div class="form-row"><label>Payout frequency</label><select><option>Weekly</option><option selected>Bi-weekly</option><option>Monthly</option></select></div>
+          </div>
+          <button class="btn btn-teal btn-sm">Update payout details</button>
+        </div>
+      </div>
+
+      <!-- STUDENTS TAB -->
+      <div id="t-students" style="display:none">
+        <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy);margin-bottom:16px">My students (19)</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Student</th><th>Subjects</th><th>Sessions</th><th>Last session</th><th>Progress</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:8px"><div class="av av-gold" style="width:30px;height:30px;font-size:11px">AF</div><div><div style="font-size:13px;font-weight:500">Ahmad Faris</div><div style="font-size:11px;color:var(--muted)">Form 5</div></div></div></td>
+                <td><span class="tag">Add Maths</span></td>
+                <td>12</td>
+                <td>Apr 24</td>
+                <td><div class="prog-bar" style="width:100px"><div class="prog-fill" style="width:82%;background:var(--teal)"></div></div><div style="font-size:11px;color:var(--muted)">82%</div></td>
+                <td><button class="btn btn-outline btn-xs" onclick="show('s-progress')">View</button></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:8px"><div class="av av-coral" style="width:30px;height:30px;font-size:11px">PK</div><div><div style="font-size:13px;font-weight:500">Priya Krishnan</div><div style="font-size:11px;color:var(--muted)">Form 4</div></div></div></td>
+                <td><span class="tag">Calculus</span></td>
+                <td>8</td>
+                <td>Apr 22</td>
+                <td><div class="prog-bar" style="width:100px"><div class="prog-fill" style="width:60%;background:var(--amber)"></div></div><div style="font-size:11px;color:var(--muted)">60%</div></td>
+                <td><button class="btn btn-outline btn-xs" onclick="show('s-progress')">View</button></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:8px"><div class="av av-teal" style="width:30px;height:30px;font-size:11px">SA</div><div><div style="font-size:13px;font-weight:500">Sara Abdullah</div><div style="font-size:11px;color:var(--muted)">Form 5</div></div></div></td>
+                <td><span class="tag">Add Maths</span></td>
+                <td>5</td>
+                <td>Apr 19</td>
+                <td><div class="prog-bar" style="width:100px"><div class="prog-fill" style="width:45%;background:var(--amber)"></div></div><div style="font-size:11px;color:var(--muted)">45%</div></td>
+                <td><button class="btn btn-outline btn-xs" onclick="show('s-progress')">View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RESOURCES TAB -->
+      <div id="t-resources" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy)">Resource library</div>
+          <button class="btn btn-teal btn-sm">+ Upload</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+          <div class="card-sm" style="cursor:pointer">
+            <div style="font-size:24px;margin-bottom:8px">📄</div>
+            <div style="font-size:13px;font-weight:500">Add Maths Formula Sheet</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px">Shared with 12 students</div>
+            <div style="margin-top:8px;display:flex;gap:6px"><span class="badge b-blue">PDF</span><span class="badge b-green">Public</span></div>
+          </div>
+          <div class="card-sm" style="cursor:pointer">
+            <div style="font-size:24px;margin-bottom:8px">📹</div>
+            <div style="font-size:13px;font-weight:500">Differentiation Masterclass</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px">58 min · 203 views</div>
+            <div style="margin-top:8px;display:flex;gap:6px"><span class="badge b-orange">Video</span><span class="badge b-blue">Paid</span></div>
+          </div>
+          <div class="card-sm" style="cursor:pointer">
+            <div style="font-size:24px;margin-bottom:8px">📝</div>
+            <div style="font-size:13px;font-weight:500">SPM Practice Questions</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px">40 questions · Shared</div>
+            <div style="margin-top:8px;display:flex;gap:6px"><span class="badge b-blue">PDF</span><span class="badge b-green">Public</span></div>
+          </div>
+          <div class="card-sm" style="cursor:pointer;border:2px dashed var(--border);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100px">
+            <div style="font-size:24px;color:var(--muted)">+</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">Upload resource</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE EDIT TAB -->
+      <div id="t-profile-edit" style="display:none">
+        <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy);margin-bottom:16px">Edit public profile</div>
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;gap:14px;align-items:center;margin-bottom:18px">
+            <div class="av av-teal" style="width:64px;height:64px;font-size:22px">AH</div>
+            <div><button class="btn btn-outline btn-sm">Change photo</button><div style="font-size:11px;color:var(--muted);margin-top:4px">JPG or PNG. Max 2MB</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-row"><label>Full name</label><input type="text" value="Amirah Hassan"></div>
+            <div class="form-row"><label>Subjects (comma separated)</label><input type="text" value="Add Maths, Calculus, Statistics"></div>
+            <div class="form-row"><label>Hourly rate (RM)</label><input type="number" value="65"></div>
+            <div class="form-row"><label>Experience (years)</label><input type="number" value="7"></div>
+            <div class="form-row" style="grid-column:1/-1"><label>Bio</label><textarea rows="3" style="resize:none">Mathematics specialist with 7 years of experience. Passionate about making Add Maths & Calculus enjoyable. SPM & STPM specialist.</textarea></div>
+            <div class="form-row"><label>Qualifications</label><input type="text" value="B.Ed Mathematics, Universiti Malaya"></div>
+            <div class="form-row"><label>Teaching level</label><select><option>Primary</option><option selected>Secondary</option><option>Pre-University</option></select></div>
+          </div>
+          <button class="btn btn-teal">Save profile</button>
+        </div>
+      </div>
+
+      <!-- REVIEWS TAB -->
+      <div id="t-reviews" style="display:none">
+        <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy);margin-bottom:16px">Student reviews</div>
+        <div style="display:flex;align-items:center;gap:20px;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px">
+          <div style="text-align:center">
+            <div style="font-family:'Fraunces',serif;font-size:40px;color:var(--navy)">4.9</div>
+            <div style="color:var(--gold);font-size:18px">★★★★★</div>
+            <div style="font-size:12px;color:var(--muted)">142 reviews</div>
+          </div>
+          <div style="flex:1">
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-size:12px;width:16px">5★</span><div class="prog-bar" style="flex:1"><div class="prog-fill" style="width:88%;background:var(--gold)"></div></div><span style="font-size:12px;color:var(--muted);width:30px">88%</span></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-size:12px;width:16px">4★</span><div class="prog-bar" style="flex:1"><div class="prog-fill" style="width:9%;background:var(--gold)"></div></div><span style="font-size:12px;color:var(--muted);width:30px">9%</span></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-size:12px;width:16px">3★</span><div class="prog-bar" style="flex:1"><div class="prog-fill" style="width:3%;background:var(--border)"></div></div><span style="font-size:12px;color:var(--muted);width:30px">3%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-sm" style="margin-bottom:10px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <div class="av av-gold" style="width:28px;height:28px;font-size:10px">AF</div>
+            <div style="font-size:13px;font-weight:500">Ahmad Faris</div>
+            <div style="color:var(--gold);font-size:13px;margin-left:4px">★★★★★</div>
+            <div style="font-size:11px;color:var(--muted);margin-left:auto">Apr 24</div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.5">Got A+ in trials after 4 sessions. Best maths tutor I've ever had!</div>
+          <div class="alert alert-info" style="margin-top:8px;padding:8px 12px;font-size:12px">
+            <span>💡</span><div>AI suggestion: Mention your differentiation technique in your profile — students respond well to it.</div>
+          </div>
+        </div>
+        <div class="card-sm" style="margin-bottom:10px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <div class="av av-coral" style="width:28px;height:28px;font-size:10px">PK</div>
+            <div style="font-size:13px;font-weight:500">Priya Krishnan</div>
+            <div style="color:var(--gold);font-size:13px;margin-left:4px">★★★★★</div>
+            <div style="font-size:11px;color:var(--muted);margin-left:auto">Apr 22</div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.5">Very patient and the step-by-step approach really helped me understand calculus.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PARENT DASHBOARD ═══════ -->
+<div class="screen" id="s-parent">
+  <nav>
+    <div class="logo">Edu<span>Connect</span> <sub style="background:var(--peach)">Parent</sub></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="av av-peach" style="width:32px;height:32px;font-size:12px">RP</div>
+      <button class="btn btn-ghost btn-sm" onclick="show('s-hub')">← Portals</button>
+    </div>
+  </nav>
+  <div class="content">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+      <div>
+        <div style="font-family:'Fraunces',serif;font-size:20px;color:var(--navy)">Welcome, Rashidah 👋</div>
+        <div style="font-size:13px;color:var(--muted)">Monitoring Sara Abdullah's learning journey</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div style="font-size:12px;background:#E8FBF5;color:#0A7C5C;padding:5px 12px;border-radius:8px;font-weight:500">🛡 All sessions safe</div>
+      </div>
+    </div>
+    <div class="alert alert-success" style="margin-bottom:18px">
+      <span>📅</span>
+      <div>Sara has a live session with Amirah Hassan (Add Maths) <strong>today at 2:00 PM</strong>. You'll receive a summary after it ends.</div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <div class="tab active" onclick="pTab('p-overview',this)">Overview</div>
+      <div class="tab" onclick="pTab('p-sessions',this)">Sessions</div>
+      <div class="tab" onclick="pTab('p-spending',this)">Spending</div>
+      <div class="tab" onclick="pTab('p-safety',this)">Safety</div>
+      <div class="tab" onclick="pTab('p-settings',this)">Settings</div>
+    </div>
+
+    <div id="p-overview">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-top"><div class="stat-icon">📅</div><div class="stat-change stat-up">↑</div></div><div class="stat-num">12</div><div class="stat-label">Sessions booked</div></div>
+        <div class="stat-card"><div class="stat-top"><div class="stat-icon">⏱</div><div></div></div><div class="stat-num">9.5h</div><div class="stat-label">Learning time</div></div>
+        <div class="stat-card"><div class="stat-top"><div class="stat-icon">💳</div><div class="stat-change stat-up">RM 120 left</div></div><div class="stat-num">RM 680</div><div class="stat-label">Spent this month</div></div>
+        <div class="stat-card"><div class="stat-top"><div class="stat-icon">📈</div><div></div></div><div class="stat-num">+24%</div><div class="stat-label">Progress improvement</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex-wrap:wrap">
+        <div class="card">
+          <div style="font-size:14px;font-weight:500;margin-bottom:12px">Sara's learning summary</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Add Maths (Amirah Hassan)</span><span style="font-weight:500">5 sessions</span></div>
+              <div class="prog-bar"><div class="prog-fill" style="width:65%;background:var(--teal)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Physics (Daniel Lim)</span><span style="font-weight:500">4 sessions</span></div>
+              <div class="prog-bar"><div class="prog-fill" style="width:45%;background:var(--amber)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>English (Rania Tan)</span><span style="font-weight:500">3 sessions</span></div>
+              <div class="prog-bar"><div class="prog-fill" style="width:72%;background:var(--teal)"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:14px;font-weight:500;margin-bottom:12px">Recent activity</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+            <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:5px;flex-shrink:0"></div><div><div style="font-weight:500">Session completed</div><div style="color:var(--muted);font-size:12px">Add Maths · Apr 19 · 58 min</div></div></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:7px;height:7px;border-radius:50%;background:var(--amber);margin-top:5px;flex-shrink:0"></div><div><div style="font-weight:500">New booking by Sara</div><div style="color:var(--muted);font-size:12px">Physics · Apr 28 · RM 58.25</div></div></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:7px;height:7px;border-radius:50%;background:var(--success);margin-top:5px;flex-shrink:0"></div><div><div style="font-weight:500">Tutor message reviewed</div><div style="color:var(--muted);font-size:12px">No safety issues detected</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="p-sessions" style="display:none">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Date</th><th>Subject</th><th>Tutor</th><th>Duration</th><th>Status</th><th>Recording</th></tr></thead>
+          <tbody>
+            <tr><td>Apr 26</td><td>Add Maths</td><td>Amirah Hassan</td><td>1 hr</td><td><span class="badge b-blue">● Live now</span></td><td><span style="color:var(--muted);font-size:12px">After session</span></td></tr>
+            <tr><td>Apr 19</td><td>Add Maths</td><td>Amirah Hassan</td><td>58 min</td><td><span class="badge b-green">Completed</span></td><td><button class="btn btn-outline btn-xs">▶ Watch</button></td></tr>
+            <tr><td>Apr 14</td><td>Physics</td><td>Daniel Lim</td><td>62 min</td><td><span class="badge b-green">Completed</span></td><td><button class="btn btn-outline btn-xs">▶ Watch</button></td></tr>
+            <tr><td>Apr 10</td><td>Chemistry</td><td>Kavitha Raj</td><td>—</td><td><span class="badge b-red">Cancelled</span></td><td><span style="color:var(--muted);font-size:12px">N/A</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="p-spending" style="display:none">
+      <div class="card" style="margin-bottom:16px">
+        <div style="font-size:14px;font-weight:500;margin-bottom:14px">Monthly budget</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:13px">RM 680 spent of RM 800 limit</span>
+          <span style="font-size:13px;font-weight:500;color:var(--warn)">85% used</span>
+        </div>
+        <div class="prog-bar" style="height:10px;margin-bottom:10px"><div class="prog-fill" style="width:85%;background:var(--amber)"></div></div>
+        <div style="font-size:12px;color:var(--muted)">RM 120 remaining this month. Reset on May 1.</div>
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <div class="form-row" style="margin:0"><label style="margin-bottom:4px">Monthly limit (RM)</label><input type="number" value="800" style="width:130px"></div>
+          <div style="align-self:flex-end"><button class="btn btn-teal btn-sm">Update</button></div>
+        </div>
+      </div>
+      <div class="alert alert-warn"><span>⚠️</span><div>Sara is close to the monthly spending limit. Consider increasing it or Sara may not be able to book new sessions.</div></div>
+    </div>
+
+    <div id="p-safety" style="display:none">
+      <div class="alert alert-success" style="margin-bottom:16px"><span>🛡</span><div>No safety incidents reported. All messages and sessions are continuously monitored.</div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:18px">
+        <div class="card-sm">
+          <div style="font-size:16px;margin-bottom:6px">🔒</div>
+          <div style="font-size:13px;font-weight:500">Chat monitoring</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px">All messages scanned for inappropriate content</div>
+          <div style="margin-top:8px"><span class="badge b-green">Active</span></div>
+        </div>
+        <div class="card-sm">
+          <div style="font-size:16px;margin-bottom:6px">📹</div>
+          <div style="font-size:13px;font-weight:500">Session recordings</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px">All live sessions auto-recorded for review</div>
+          <div style="margin-top:8px"><span class="badge b-green">Active</span></div>
+        </div>
+        <div class="card-sm">
+          <div style="font-size:16px;margin-bottom:6px">🔔</div>
+          <div style="font-size:13px;font-weight:500">Alert notifications</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px">Instant alerts for any flagged activity</div>
+          <div style="margin-top:8px"><span class="badge b-green">Active</span></div>
+        </div>
+        <div class="card-sm">
+          <div style="font-size:16px;margin-bottom:6px">🚫</div>
+          <div style="font-size:13px;font-weight:500">Contact sharing blocked</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px">Tutors cannot share personal contacts</div>
+          <div style="margin-top:8px"><span class="badge b-green">Enforced</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="p-settings" style="display:none">
+      <div class="card">
+        <div style="font-size:14px;font-weight:500;margin-bottom:14px">Guardian settings</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><div><div style="font-size:13px;font-weight:500">Approval required for bookings</div><div style="font-size:12px;color:var(--muted)">Sara needs your approval before confirming sessions</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><div><div style="font-size:13px;font-weight:500">Session summary emails</div><div style="font-size:12px;color:var(--muted)">Receive a recap after each session</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0"><div><div style="font-size:13px;font-weight:500">Chat transcript access</div><div style="font-size:12px;color:var(--muted)">View all messages between Sara and tutors</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bnav">
+    <div class="bnav-item active"><div class="bnav-icon">🏠</div>Home</div>
+    <div class="bnav-item" onclick="pTab('p-sessions',null)"><div class="bnav-icon">📅</div>Sessions</div>
+    <div class="bnav-item" onclick="pTab('p-safety',null)"><div class="bnav-icon">🛡</div>Safety</div>
+    <div class="bnav-item" onclick="show('s-hub')"><div class="bnav-icon">◀</div>Back</div>
+  </div>
+</div>
+
+<!-- ═══════ ADMIN PANEL ═══════ -->
+<div class="screen" id="s-admin">
+  <nav>
+    <div class="logo">Edu<span>Connect</span> <sub style="background:var(--navy)">Admin</sub></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div style="font-size:12px;background:#FFF5F5;color:var(--danger);padding:4px 12px;border-radius:8px;font-weight:500">3 pending reviews <span class="notif-dot"></span></div>
+      <button class="btn btn-ghost btn-sm" onclick="show('s-hub')">← Portals</button>
+    </div>
+  </nav>
+  <div class="sidebar-layout">
+    <div class="sidebar">
+      <div class="sidebar-section">Platform</div>
+      <div class="sidebar-item active" onclick="aTab('a-overview',this)"><div class="sidebar-icon">📊</div>Overview</div>
+      <div class="sidebar-item" onclick="aTab('a-tutors',this)"><div class="sidebar-icon">📚</div>Tutor approvals <span class="sidebar-badge">3</span></div>
+      <div class="sidebar-item" onclick="aTab('a-users',this)"><div class="sidebar-icon">👥</div>Users</div>
+      <div class="sidebar-section">Safety</div>
+      <div class="sidebar-item" onclick="aTab('a-reports',this)"><div class="sidebar-icon">🚨</div>Safety reports <span class="sidebar-badge" style="background:var(--danger)">1</span></div>
+      <div class="sidebar-item" onclick="aTab('a-moderation',this)"><div class="sidebar-icon">🔍</div>Content review</div>
+      <div class="sidebar-section">Finance</div>
+      <div class="sidebar-item" onclick="aTab('a-finance',this)"><div class="sidebar-icon">💰</div>Financials</div>
+      <div class="sidebar-item" onclick="aTab('a-disputes',this)"><div class="sidebar-icon">⚖️</div>Disputes</div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:22px">
+
+      <div id="a-overview">
+        <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy);margin-bottom:16px">Platform overview</div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">👥</div><div class="stat-change stat-up">+142 this wk</div></div><div class="stat-num">18,420</div><div class="stat-label">Total users</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">📚</div><div class="stat-change stat-up">+18</div></div><div class="stat-num">2,418</div><div class="stat-label">Active tutors</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">📅</div><div class="stat-change stat-up">+320</div></div><div class="stat-num">4,102</div><div class="stat-label">Sessions this month</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">💰</div><div class="stat-change stat-up">+22%</div></div><div class="stat-num">RM 142K</div><div class="stat-label">GMV this month</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="card">
+            <div style="font-size:14px;font-weight:500;margin-bottom:12px">Top subjects by bookings</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+              <div style="display:flex;align-items:center;gap:8px"><span style="min-width:100px">Add Maths</span><div class="prog-bar" style="flex:1"><div class="prog-fill" style="width:82%;background:var(--teal)"></div></div><span style="min-width:30px;text-align:right">82%</span></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="min-width:100px">Physics</span><div class="prog-bar" style="flex:1"><div class="prog-fill" style="width:65%;background:var(--teal)"></div></div><span style="min-width:30px;text-align:right">65%</span></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="min-width:100px">Chemistry</span><div class="prog-bar" style="flex:1"><div class="prog-fill" style="width:54%;background:var(--amber)"></div></div><span style="min-width:30px;text-align:right">54%</span></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="min-width:100px">English</span><div class="prog-bar" style="flex:1"><div class="prog-fill" style="width:48%;background:var(--amber)"></div></div><span style="min-width:30px;text-align:right">48%</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="font-size:14px;font-weight:500;margin-bottom:12px">Platform health</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--bg)"><span>Avg tutor response time</span><span style="font-weight:500;color:var(--success)">48 min</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--bg)"><span>Session completion rate</span><span style="font-weight:500;color:var(--success)">97.2%</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--bg)"><span>Refund rate</span><span style="font-weight:500">1.8%</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0"><span>Safety reports (30d)</span><span style="font-weight:500;color:var(--warn)">3 open</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="a-tutors" style="display:none">
+        <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy);margin-bottom:16px">Tutor approval queue (3)</div>
+        <div class="alert alert-warn" style="margin-bottom:14px"><span>⚠️</span><div>These tutors have submitted all documents. Review and approve or reject each application.</div></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Applicant</th><th>Subjects</th><th>Qualifications</th><th>IC / Documents</th><th>Background check</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:8px"><div class="av av-purple" style="width:30px;height:30px;font-size:11px">ZA</div><div><div style="font-size:13px;font-weight:500">Zahra Ahmad</div><div style="font-size:11px;color:var(--muted)">Applied Apr 25</div></div></div></td>
+                <td>Biology, Chemistry</td>
+                <td>B.Sc Biology, UM</td>
+                <td><span class="badge b-green">Uploaded ✓</span></td>
+                <td><span class="badge b-gold">Pending</span></td>
+                <td style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-teal btn-xs">Approve</button><button class="btn btn-danger btn-xs">Reject</button></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:8px"><div class="av av-gold" style="width:30px;height:30px;font-size:11px">FM</div><div><div style="font-size:13px;font-weight:500">Farid Mustafa</div><div style="font-size:11px;color:var(--muted)">Applied Apr 24</div></div></div></td>
+                <td>Physics, Maths</td>
+                <td>M.Eng Physics, UTM</td>
+                <td><span class="badge b-green">Uploaded ✓</span></td>
+                <td><span class="badge b-green">Cleared ✓</span></td>
+                <td style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-teal btn-xs">Approve</button><button class="btn btn-danger btn-xs">Reject</button></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:8px"><div class="av av-coral" style="width:30px;height:30px;font-size:11px">NI</div><div><div style="font-size:13px;font-weight:500">Nurul Iman</div><div style="font-size:11px;color:var(--muted)">Applied Apr 23</div></div></div></td>
+                <td>English, History</td>
+                <td>B.Ed TESL, UKM</td>
+                <td><span class="badge b-red">Missing IC</span></td>
+                <td><span class="badge b-grey">Not started</span></td>
+                <td style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-warn btn-xs">Request docs</button><button class="btn btn-danger btn-xs">Reject</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="a-reports" style="display:none">
+        <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy);margin-bottom:16px">Safety reports</div>
+        <div class="alert alert-danger" style="margin-bottom:14px"><span>🚨</span><div>1 high-priority report requires immediate attention.</div></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Report</th><th>Reporter</th><th>About</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div style="font-size:13px;font-weight:500">Inappropriate messaging</div><div style="font-size:11px;color:var(--muted)">Apr 26 · 10:14 AM</div></td>
+                <td>Student (Form 3)</td>
+                <td>Tutor: Farid M.</td>
+                <td><span class="badge b-red">High</span></td>
+                <td><span class="badge b-gold">Open</span></td>
+                <td><button class="btn btn-danger btn-xs">Review now</button></td>
+              </tr>
+              <tr>
+                <td><div style="font-size:13px;font-weight:500">Session quality complaint</div><div style="font-size:11px;color:var(--muted)">Apr 24</div></td>
+                <td>Parent</td>
+                <td>Tutor: Daniel L.</td>
+                <td><span class="badge b-orange">Medium</span></td>
+                <td><span class="badge b-blue">In review</span></td>
+                <td><button class="btn btn-outline btn-xs">View</button></td>
+              </tr>
+              <tr>
+                <td><div style="font-size:13px;font-weight:500">Refund request dispute</div><div style="font-size:11px;color:var(--muted)">Apr 22</div></td>
+                <td>Student</td>
+                <td>Tutor: Rania T.</td>
+                <td><span class="badge b-grey">Low</span></td>
+                <td><span class="badge b-green">Resolved</span></td>
+                <td><button class="btn btn-ghost btn-xs">Archive</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="a-finance" style="display:none">
+        <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy);margin-bottom:16px">Financial overview</div>
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">💰</div><div class="stat-change stat-up">+22%</div></div><div class="stat-num">RM 142K</div><div class="stat-label">GMV this month</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">🏦</div><div></div></div><div class="stat-num">RM 14.2K</div><div class="stat-label">Platform revenue (10%)</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">💸</div><div></div></div><div class="stat-num">RM 127.8K</div><div class="stat-label">Tutor payouts</div></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Tutor</th><th>Sessions</th><th>Gross</th><th>Platform fee</th><th>Payout</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Amirah Hassan</td><td>28</td><td>RM 1,820</td><td>RM 182</td><td>RM 1,638</td><td><span class="badge b-green">Processed</span></td></tr>
+              <tr><td>Daniel Lim</td><td>22</td><td>RM 1,210</td><td>RM 121</td><td>RM 1,089</td><td><span class="badge b-green">Processed</span></td></tr>
+              <tr><td>Rania Tan</td><td>18</td><td>RM 1,260</td><td>RM 126</td><td>RM 1,134</td><td><span class="badge b-gold">Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="a-users" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy)">User management</div>
+          <div style="display:flex;gap:8px"><input type="text" placeholder="Search user..." style="border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:13px;outline:none"><select style="border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:13px"><option>All roles</option><option>Students</option><option>Tutors</option><option>Parents</option></select></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Role</th><th>Joined</th><th>Sessions</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="av av-teal" style="width:28px;height:28px;font-size:10px">SA</div>Sara Abdullah</div></td><td><span class="badge b-blue">Student</span></td><td>Apr 10</td><td>12</td><td><span class="badge b-green">Active</span></td><td><button class="btn btn-ghost btn-xs">View</button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="av av-gold" style="width:28px;height:28px;font-size:10px">AH</div>Amirah Hassan</div></td><td><span class="badge b-orange">Tutor</span></td><td>Mar 1</td><td>142</td><td><span class="badge b-green">Active</span></td><td><button class="btn btn-ghost btn-xs">View</button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="av av-peach" style="width:28px;height:28px;font-size:10px">RP</div>Rashidah Patel</div></td><td><span class="badge b-grey">Parent</span></td><td>Apr 10</td><td>—</td><td><span class="badge b-green">Active</span></td><td><button class="btn btn-ghost btn-xs">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="a-moderation" style="display:none">
+        <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy);margin-bottom:16px">Content & chat moderation</div>
+        <div class="alert alert-success"><span>✅</span><div>AI moderation is active. 98.2% of messages cleared automatically. 1.8% flagged for human review.</div></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px">
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">💬</div><div></div></div><div class="stat-num">84,210</div><div class="stat-label">Messages scanned (30d)</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">🤖</div><div class="stat-change stat-up">Auto</div></div><div class="stat-num">1,514</div><div class="stat-label">Flagged by AI</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">👨‍💼</div><div></div></div><div class="stat-num">42</div><div class="stat-label">Escalated to human</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon">🚫</div><div class="stat-change stat-down">Action taken</div></div><div class="stat-num">7</div><div class="stat-label">Accounts suspended</div></div>
+        </div>
+      </div>
+
+      <div id="a-disputes" style="display:none">
+        <div style="font-family:'Fraunces',serif;font-size:18px;color:var(--navy);margin-bottom:16px">Dispute resolution</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Dispute</th><th>Student</th><th>Tutor</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><div style="font-size:13px">Session not delivered</div><div style="font-size:11px;color:var(--muted)">Apr 20</div></td><td>Reza Ismail</td><td>Daniel Lim</td><td>RM 55</td><td><span class="badge b-gold">Open</span></td><td><button class="btn btn-outline btn-xs">Mediate</button></td></tr>
+              <tr><td><div style="font-size:13px">Quality dispute</div><div style="font-size:11px;color:var(--muted)">Apr 15</div></td><td>Lena Chong</td><td>Rania Tan</td><td>RM 70</td><td><span class="badge b-blue">In review</span></td><td><button class="btn btn-outline btn-xs">View</button></td></tr>
+              <tr><td><div style="font-size:13px">Cancellation refund</div><div style="font-size:11px;color:var(--muted)">Apr 10</div></td><td>Ahmad Faris</td><td>Kavitha Raj</td><td>RM 60</td><td><span class="badge b-green">Resolved</span></td><td><button class="btn btn-ghost btn-xs">Archive</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PROGRESS TRACKER ═══════ -->
+<div class="screen" id="s-progress">
+  <nav>
+    <div class="logo">Edu<span>Connect</span></div>
+    <button class="btn btn-ghost btn-sm" onclick="show('s-hub')">← Portals</button>
+  </nav>
+  <div class="content">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+      <div>
+        <div style="font-family:'Fraunces',serif;font-size:20px;color:var(--navy)">Sara's progress tracker 📈</div>
+        <div style="font-size:13px;color:var(--muted)">AI-powered learning insights</div>
+      </div>
+      <select style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px">
+        <option>Last 30 days</option><option>Last 3 months</option><option>All time</option>
+      </select>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-top"><div class="stat-icon">🎯</div><div class="stat-change stat-up">↑ 24%</div></div><div class="stat-num">72%</div><div class="stat-label">Overall progress</div></div>
+      <div class="stat-card"><div class="stat-top"><div class="stat-icon">⏱</div><div></div></div><div class="stat-num">9.5h</div><div class="stat-label">Study hours</div></div>
+      <div class="stat-card"><div class="stat-top"><div class="stat-icon">🏆</div><div></div></div><div class="stat-num">3</div><div class="stat-label">Goals achieved</div></div>
+      <div class="stat-card"><div class="stat-top"><div class="stat-icon">🔥</div><div></div></div><div class="stat-num">8d</div><div class="stat-label">Study streak</div></div>
+    </div>
+
+    <div class="nav-switcher">
+      <button class="ns-btn active" onclick="prTab('pr-subjects',this)">By subject</button>
+      <button class="ns-btn" onclick="prTab('pr-goals',this)">Goals</button>
+      <button class="ns-btn" onclick="prTab('pr-ai',this)">AI insights</button>
+      <button class="ns-btn" onclick="prTab('pr-history',this)">Session history</button>
+    </div>
+
+    <div id="pr-subjects">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <div style="font-size:14px;font-weight:500">Add Maths</div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="badge b-green">Improving fast</span>
+              <span style="font-size:14px;font-weight:500;color:var(--navy)">65%</span>
+            </div>
+          </div>
+          <div class="prog-bar" style="height:10px;margin-bottom:10px"><div class="prog-fill" style="width:65%;background:var(--teal)"></div></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12px">
+            <div style="background:var(--bg);border-radius:8px;padding:8px;text-align:center"><div style="font-weight:500;color:var(--navy)">5</div><div style="color:var(--muted)">Sessions</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px;text-align:center"><div style="font-weight:500;color:var(--navy)">4.5h</div><div style="color:var(--muted)">Study time</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px;text-align:center"><div style="font-weight:500;color:var(--success)">+18%</div><div style="color:var(--muted)">vs last month</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px;text-align:center"><div style="font-weight:500;color:var(--navy)">Chain rule</div><div style="color:var(--muted)">Focus area</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <div style="font-size:14px;font-weight:500">Physics</div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="badge b-gold">Needs work</span>
+              <span style="font-size:14px;font-weight:500;color:var(--navy)">42%</span>
+            </div>
+          </div>
+          <div class="prog-bar" style="height:10px;margin-bottom:10px"><div class="prog-fill" style="width:42%;background:var(--amber)"></div></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12px">
+            <div style="background:var(--bg);border-radius:8px;padding:8px;text-align:center"><div style="font-weight:500;color:var(--navy)">4</div><div style="color:var(--muted)">Sessions</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px;text-align:center"><div style="font-weight:500;color:var(--navy)">3h</div><div style="color:var(--muted)">Study time</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px;text-align:center"><div style="font-weight:500;color:var(--amber)">+5%</div><div style="color:var(--muted)">vs last month</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px;text-align:center"><div style="font-weight:500;color:var(--navy)">Kinematics</div><div style="color:var(--muted)">Focus area</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <div style="font-size:14px;font-weight:500">English</div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="badge b-green">On track</span>
+              <span style="font-size:14px;font-weight:500;color:var(--navy)">78%</span>
+            </div>
+          </div>
+          <div class="prog-bar" style="height:10px;margin-bottom:10px"><div class="prog-fill" style="width:78%;background:var(--teal)"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pr-goals" style="display:none">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:32px;height:32px;border-radius:50%;background:#E8FBF5;display:flex;align-items:center;justify-content:center;font-size:16px">✅</div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:500">Score A in Add Maths trial</div><div style="font-size:12px;color:var(--success)">Achieved! · Apr 20</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--lav);display:flex;align-items:center;justify-content:center;font-size:16px">🎯</div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:500">Complete 10 Physics sessions</div><div style="font-size:12px;color:var(--muted)">4 of 10 sessions done · 40%</div></div>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:40%;background:var(--amber)"></div></div>
+        </div>
+        <div class="card" style="border:2px dashed var(--border);background:var(--bg);cursor:pointer" onclick="">
+          <div style="text-align:center;padding:8px;color:var(--muted);font-size:13px">+ Set a new learning goal</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pr-ai" style="display:none">
+      <div class="alert alert-info" style="margin-bottom:14px"><span>🤖</span><div><strong>AI insight:</strong> Sara learns best on weekday evenings (6–8pm). Her session completion rate is 95%. She shows strong retention after 3 sessions per topic.</div></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="card-sm">
+          <div style="font-size:13px;font-weight:500;margin-bottom:4px">Recommended next topic</div>
+          <div style="font-size:13px;color:var(--muted)">Integration (Add Maths) — Based on her differentiation mastery, she's ready to progress.</div>
+          <div style="margin-top:8px"><button class="btn btn-teal btn-sm" onclick="show('s-hub')">Book a session →</button></div>
+        </div>
+        <div class="card-sm">
+          <div style="font-size:13px;font-weight:500;margin-bottom:4px">At-risk alert</div>
+          <div style="font-size:13px;color:var(--muted)">Physics progress is slower than expected for SPM timeline. Consider 2 sessions/week instead of 1.</div>
+          <div style="margin-top:6px"><span class="badge b-orange">Action recommended</span></div>
+        </div>
+        <div class="card-sm">
+          <div style="font-size:13px;font-weight:500;margin-bottom:4px">Predicted SPM result</div>
+          <div style="font-size:13px;color:var(--muted)">At current pace: Add Maths A, Physics B+, English A. To achieve all A's, an additional 8 sessions are recommended.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pr-history" style="display:none">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Date</th><th>Subject</th><th>Tutor</th><th>Topic covered</th><th>Duration</th><th>Recording</th></tr></thead>
+          <tbody>
+            <tr><td>Apr 26</td><td>Add Maths</td><td>Amirah</td><td>Differentiation — Chain rule</td><td>1h (live)</td><td><button class="btn btn-ghost btn-xs">▶</button></td></tr>
+            <tr><td>Apr 19</td><td>Add Maths</td><td>Amirah</td><td>Differentiation — Product rule</td><td>58 min</td><td><button class="btn btn-ghost btn-xs">▶</button></td></tr>
+            <tr><td>Apr 14</td><td>Physics</td><td>Daniel</td><td>Kinematics & vectors</td><td>62 min</td><td><button class="btn btn-ghost btn-xs">▶</button></td></tr>
+            <tr><td>Apr 8</td><td>English</td><td>Rania</td><td>Essay writing — Argumentative</td><td>55 min</td><td><button class="btn btn-ghost btn-xs">▶</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ REVIEW FLOW ═══════ -->
+<div class="screen" id="s-review">
+  <nav>
+    <div class="logo">Edu<span>Connect</span></div>
+    <button class="btn btn-ghost btn-sm" onclick="show('s-hub')">← Portals</button>
+  </nav>
+  <div style="max-width:480px;margin:0 auto;padding:30px 20px">
+    <div style="font-family:'Fraunces',serif;font-size:22px;color:var(--navy);margin-bottom:6px;text-align:center">Rate your session ⭐</div>
+    <div style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:24px">Add Maths with Amirah Hassan · Apr 26</div>
+    <div class="card" style="margin-bottom:14px">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="font-size:14px;font-weight:500;margin-bottom:12px">Overall experience</div>
+        <div class="star-input" style="justify-content:center" id="stars">
+          <span onclick="rateStar(1)" data-v="1">★</span>
+          <span onclick="rateStar(2)" data-v="2">★</span>
+          <span onclick="rateStar(3)" data-v="3">★</span>
+          <span onclick="rateStar(4)" data-v="4" class="lit">★</span>
+          <span onclick="rateStar(5)" data-v="5" class="lit">★</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Explanation clarity</div>
+          <div style="display:flex;gap:4px;font-size:16px;cursor:pointer" onclick="rate(this)">★ ★ ★ ★ ★</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Patience & support</div>
+          <div style="display:flex;gap:4px;font-size:16px;cursor:pointer;color:var(--gold)">★ ★ ★ ★ ★</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Punctuality</div>
+          <div style="display:flex;gap:4px;font-size:16px;cursor:pointer;color:var(--gold)">★ ★ ★ ★ ★</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Would recommend</div>
+          <div style="display:flex;gap:4px;font-size:16px;cursor:pointer;color:var(--gold)">★ ★ ★ ★ ★</div>
+        </div>
+      </div>
+      <div class="form-row"><label>Write a review (optional)</label><textarea rows="3" placeholder="Share your experience to help other students..." style="resize:none">Got A+ in my trial exam after 4 sessions. Cikgu Amirah explains complex topics so clearly!</textarea></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+        <div class="tag" style="cursor:pointer;padding:6px 14px">Very clear explanations</div>
+        <div class="tag" style="cursor:pointer;padding:6px 14px;background:var(--navy);color:#fff">Patient tutor</div>
+        <div class="tag" style="cursor:pointer;padding:6px 14px;background:var(--navy);color:#fff">Highly recommend</div>
+        <div class="tag" style="cursor:pointer;padding:6px 14px">Great examples</div>
+      </div>
+      <button class="btn btn-teal" style="width:100%" onclick="submitReview()">Submit review</button>
+    </div>
+    <div class="alert alert-info"><span>💡</span><div>Your honest review helps other students find great tutors and helps tutors improve their teaching.</div></div>
+  </div>
+</div>
+
+<!-- ═══════ WALLET ═══════ -->
+<div class="screen" id="s-wallet">
+  <nav>
+    <div class="logo">Edu<span>Connect</span></div>
+    <button class="btn btn-ghost btn-sm" onclick="show('s-hub')">← Portals</button>
+  </nav>
+  <div class="content">
+    <div style="font-family:'Fraunces',serif;font-size:20px;color:var(--navy);margin-bottom:18px">Wallet & billing</div>
+    <div class="card" style="background:var(--navy);color:#fff;margin-bottom:18px">
+      <div style="font-size:13px;opacity:.6;margin-bottom:6px">EduConnect wallet balance</div>
+      <div style="font-family:'Fraunces',serif;font-size:36px;margin-bottom:12px">RM 45.00</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-teal btn-sm">+ Top up</button>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)">Redeem voucher</button>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="wTab('w-history',this)">Transaction history</div>
+      <div class="tab" onclick="wTab('w-methods',this)">Payment methods</div>
+      <div class="tab" onclick="wTab('w-invoices',this)">Invoices</div>
+    </div>
+    <div id="w-history">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th>Balance after</th></tr></thead>
+          <tbody>
+            <tr><td>Apr 26</td><td>Add Maths session — Amirah Hassan</td><td><span class="badge b-red">Debit</span></td><td>- RM 68.25</td><td>RM 45.00</td></tr>
+            <tr><td>Apr 24</td><td>Wallet top-up via FPX</td><td><span class="badge b-green">Credit</span></td><td>+ RM 200.00</td><td>RM 113.25</td></tr>
+            <tr><td>Apr 20</td><td>Physics session — Daniel Lim</td><td><span class="badge b-red">Debit</span></td><td>- RM 58.25</td><td>RM 113.25</td></tr>
+            <tr><td>Apr 10</td><td>Refund — cancelled Chemistry session</td><td><span class="badge b-blue">Refund</span></td><td>+ RM 63.50</td><td>RM 171.50</td></tr>
+            <tr><td>Apr 5</td><td>Wallet top-up via Touch 'n Go</td><td><span class="badge b-green">Credit</span></td><td>+ RM 100.00</td><td>RM 108.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="w-methods" style="display:none">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="card-sm" style="display:flex;align-items:center;gap:12px">
+          <div style="font-size:22px">💳</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:500">Maybank Visa •••• 4291</div><div style="font-size:12px;color:var(--muted)">Expires 09/27</div></div>
+          <span class="badge b-green">Default</span>
+          <button class="btn btn-ghost btn-xs">Remove</button>
+        </div>
+        <div class="card-sm" style="display:flex;align-items:center;gap:12px">
+          <div style="font-size:22px">📱</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:500">Touch 'n Go eWallet</div><div style="font-size:12px;color:var(--muted)">sara@example.com</div></div>
+          <button class="btn btn-ghost btn-xs">Remove</button>
+        </div>
+        <div class="card-sm" style="border:2px dashed var(--border);background:var(--bg);text-align:center;cursor:pointer;padding:14px">
+          <div style="font-size:13px;color:var(--muted)">+ Add payment method</div>
+        </div>
+      </div>
+    </div>
+    <div id="w-invoices" style="display:none">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Invoice</th><th>Date</th><th>Description</th><th>Amount</th><th>Download</th></tr></thead>
+          <tbody>
+            <tr><td>#INV-0042</td><td>Apr 26</td><td>Add Maths session</td><td>RM 68.25</td><td><button class="btn btn-ghost btn-xs">PDF</button></td></tr>
+            <tr><td>#INV-0038</td><td>Apr 20</td><td>Physics session</td><td>RM 58.25</td><td><button class="btn btn-ghost btn-xs">PDF</button></td></tr>
+            <tr><td>#INV-0031</td><td>Apr 8</td><td>English session</td><td>RM 74.25</td><td><button class="btn btn-ghost btn-xs">PDF</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function switchSidebarTab(tabId, clicked, tabPrefix){
+  document.querySelectorAll('[id^="'+tabPrefix+'"]').forEach(t=>t.style.display='none');
+  document.getElementById(tabId).style.display='block';
+  document.querySelectorAll('.sidebar-item').forEach(i=>i.classList.remove('active'));
+  if(clicked) clicked.classList.add('active');
+}
+function tTab(id,el){switchSidebarTab(id,el,'t-')}
+function aTab(id,el){switchSidebarTab(id,el,'a-')}
+
+function pTab(id, el){
+  ['p-overview','p-sessions','p-spending','p-safety','p-settings'].forEach(t=>{
+    const el2=document.getElementById(t);if(el2)el2.style.display='none';
+  });
+  document.getElementById(id).style.display='block';
+  if(el){document.querySelectorAll('#s-parent .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+}
+
+function prTab(id, el){
+  ['pr-subjects','pr-goals','pr-ai','pr-history'].forEach(t=>{
+    const e=document.getElementById(t);if(e)e.style.display='none';
+  });
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('.ns-btn').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');
+}
+
+function wTab(id, el){
+  ['w-history','w-methods','w-invoices'].forEach(t=>{
+    const e=document.getElementById(t);if(e)e.style.display='none';
+  });
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('#s-wallet .tab').forEach(t=>t.classList.remove('active'));
+  if(el)el.classList.add('active');
+}
+
+function rateStar(n){
+  document.querySelectorAll('#stars span').forEach((s,i)=>{
+    s.classList.toggle('lit',i<n);
+  });
+}
+
+function submitReview(){
+  show('s-hub');
+  setTimeout(()=>{
+    const t=document.createElement('div');
+    t.style.cssText='position:fixed;bottom:20px;right:20px;background:#0B1E3D;color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;z-index:999;font-family:DM Sans,sans-serif';
+    t.textContent='⭐ Review submitted! Thank you Sara.';
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),3500);
+  },300);
+}
+
+const avDays=[
+  {day:'Monday',from:'10:00',to:'13:00',on:true},
+  {day:'Tuesday',from:'14:00',to:'20:00',on:true},
+  {day:'Wednesday',from:'10:00',to:'12:00',on:true},
+  {day:'Thursday',from:'16:00',to:'20:00',on:true},
+  {day:'Friday',from:'14:00',to:'21:00',on:true},
+  {day:'Saturday',from:'09:00',to:'13:00',on:false},
+  {day:'Sunday',from:'',to:'',on:false},
+];
+const avContainer=document.getElementById('av-rows');
+if(avContainer){
+  avDays.forEach(d=>{
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #F7F9FC;flex-wrap:wrap;font-size:13px';
+    row.innerHTML=`<div style="width:80px;font-weight:500;color:var(--navy)">${d.day}</div>
+    <div class="toggle ${d.on?'on':''}" onclick="this.classList.toggle('on')"></div>
+    <input type="time" value="${d.from||'09:00'}" style="border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-size:12px;width:100px" ${!d.on?'disabled':''}>
+    <span style="color:var(--muted)">to</span>
+    <input type="time" value="${d.to||'18:00'}" style="border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-size:12px;width:100px" ${!d.on?'disabled':''}>`;
+    avContainer.appendChild(row);
+  });
+}
+</script>
+</body>
+</html>
